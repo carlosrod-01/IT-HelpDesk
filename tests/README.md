@@ -7,3 +7,26 @@ Con el servidor iniciado:
 5. Reiniciar Java: se conservan los datos.
 6. Eliminar una incidencia: desaparece y no vuelve tras reiniciar.
 7. Abrir /api/tickets en el navegador: se obtiene JSON.
+
+## Validación visual de ML1
+
+Con la aplicación abierta en el navegador:
+
+1. Comprobar que la cabecera y el título se distinguen claramente del contenido.
+2. Revisar que las estadísticas y los paneles tienen un espaciado uniforme.
+3. Confirmar que las prioridades y los estados se identifican visualmente y conservan sus nombres.
+4. Usar el teclado para comprobar que los controles muestran un indicador de foco visible.
+
+### Prueba en pantalla estrecha
+
+1. Reducir el ancho de la ventana del navegador a menos de 760 px.
+2. Comprobar que el formulario y el listado aparecen en una sola columna.
+3. Confirmar que no aparece desplazamiento horizontal y que los controles siguen siendo utilizables.
+4. Ampliar de nuevo la ventana y comprobar que el diseño vuelve a su distribución normal.
+
+### Regresión visual y de interacción
+
+1. Recorrer los controles con la tecla Tab y comprobar que el foco se ve claramente.
+2. Confirmar que las etiquetas de prioridad y los estados siguen siendo legibles.
+3. Cambiar el estado de una incidencia y comprobar que la selección se actualiza.
+4. Verificar que buscar, filtrar y eliminar incidencias siguen disponibles.
