@@ -62,3 +62,24 @@ main > p {
 .layout {
     gap: 24px;
 }
+
+@media (max-width: 760px) {
+    header {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    main {
+        padding: 24px 16px;
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .panel {
+        min-width: 0;
+    }
+}
