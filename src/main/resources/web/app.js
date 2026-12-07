@@ -2,6 +2,7 @@ const form = document.querySelector('#ticket-form');
 const list = document.querySelector('#tickets');
 const search = document.querySelector('#search');
 const filter = document.querySelector('#filter');
+const clearFilters = document.querySelector('#clear-filters');
 const message = document.querySelector('#message');
 let tickets = [];
 async function request(path = '', method = 'GET', data) {
@@ -66,5 +67,10 @@ form.addEventListener('submit', async event => {
     button.disabled = false;
 });
 search.addEventListener('input', render); filter.addEventListener('change', render);
+clearFilters.addEventListener('click', () => {
+    search.value = '';
+    filter.value = '';
+    render();
+});
 refresh().catch(error => { message.textContent = error.message; });
 
