@@ -19,3 +19,11 @@ Documentar el comportamiento actual, proponer mejoras para la búsqueda y el fil
 - Permitir combinar la búsqueda por texto con el filtro por estado.
 - Mostrar un mensaje claro cuando no haya incidencias que coincidan.
 - Facilitar volver a ver todas las incidencias al borrar el texto de búsqueda y seleccionar todos los estados.
+
+## Criterios de aceptación
+
+- La búsqueda encuentra coincidencias parciales en el título y no distingue mayúsculas de minúsculas.
+- La búsqueda por texto y el filtro por estado se pueden usar a la vez.
+- Si no hay coincidencias, aparece un mensaje que lo indica.
+- Al borrar la búsqueda y quitar el filtro de estado, vuelve a mostrarse el listado completo.
+- Las funciones de búsqueda y filtrado siguen respondiendo al actualizar la página.
