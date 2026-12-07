@@ -32,13 +32,20 @@ function render() {
     if (!visible.length) list.append(element('p', 'No hay incidencias que mostrar.'));
     for (const t of visible) {
         const card = element('article', '', 'ticket');
-        card.append(element('h3', t.title), element('span', 'Prioridad: ' + t.priority, 'priority'), element('p', t.description));
+        const priority = element('span', 'Prioridad: ' + t.priority, 'priority');
+        priority.dataset.priority = t.priority.toLowerCase();
+        card.append(element('h3', t.title), priority, element('p', t.description));
         const actions = element('div', '', 'actions');
         const select = document.createElement('select');
+        select.className = 'status-select';
+        select.dataset.status = t.status.toLowerCase().replace(/\s+/g, '-');
         select.setAttribute('aria-label', 'Estado de ' + t.title);
         for (const status of ['Abierta', 'En curso', 'Resuelta']) select.add(new Option(status, status));
         select.value = t.status;
-        select.onchange = () => perform(async () => { await request('/' + t.id, 'PATCH', {status: select.value}); });
+        select.onchange = () => {const newStatus = select.value; select.dataset.status = newStatus.toLowerCase().replace(/\s+/g, '-'); perform(async () => {
+        await request('/' + t.id, 'PATCH', {status: newStatus});
+          });
+         };
         const del = element('button', 'Eliminar', 'delete');
         del.onclick = () => { if (confirm('¿Eliminar esta incidencia?')) perform(() => request('/' + t.id, 'DELETE')); };
         actions.append(select, del); card.append(actions); list.append(card);
@@ -57,3 +64,4 @@ form.addEventListener('submit', async event => {
 });
 search.addEventListener('input', render); filter.addEventListener('change', render);
 refresh().catch(error => { message.textContent = error.message; });
+
