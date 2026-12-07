@@ -36,3 +36,9 @@ Con la aplicación abierta en el navegador:
 1. Crear una incidencia cuyo título contenga una tilde, por ejemplo, “Revisión rápida”.
 2. Buscar `revision` sin tilde y con espacios antes o después; debe aparecer la incidencia.
 3. Buscar una parte del título usando mayúsculas y minúsculas; debe aparecer la misma coincidencia.
+
+### Búsqueda combinada con filtro
+
+1. Crear dos incidencias con títulos distintos y estados diferentes.
+2. Buscar una palabra que coincida con una sola incidencia y seleccionar su estado; debe mostrarse esa incidencia.
+3. Mantener la búsqueda y seleccionar otro estado; debe aparecer el mensaje de que no hay coincidencias.
