@@ -18,6 +18,9 @@ function element(tag, text, className) {
     if (className) node.className = className;
     return node;
 }
+function normalizeText(value) {
+    return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+}
 function render() {
     const stats = document.querySelector('#stats');
     stats.replaceChildren();
@@ -28,7 +31,7 @@ function render() {
     }
     list.replaceChildren();
     const query = search.value.toLowerCase();
-    const visible = tickets.filter(t => (!filter.value || t.status === filter.value) && (t.title + ' ' + t.description).toLowerCase().includes(query));
+    const visible = tickets.filter(t => (!filter.value || t.status === filter.value) && normalizeText(t.title + ' ' + t.description).includes(query));
     if (!visible.length) list.append(element('p', 'No hay incidencias que mostrar.'));
     for (const t of visible) {
         const card = element('article', '', 'ticket');
