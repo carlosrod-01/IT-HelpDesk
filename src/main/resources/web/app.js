@@ -32,7 +32,7 @@ function render() {
     list.replaceChildren();
     const query = search.value.toLowerCase();
     const visible = tickets.filter(t => (!filter.value || t.status === filter.value) && normalizeText(t.title + ' ' + t.description).includes(query));
-    if (!visible.length) list.append(element('p', 'No hay incidencias que mostrar.'));
+    if (!visible.length) list.append(element('p', 'No se encontraron incidencias con los criterios seleccionados.'));
     for (const t of visible) {
         const card = element('article', '', 'ticket');
         const priority = element('span', 'Prioridad: ' + t.priority, 'priority');
