@@ -7,3 +7,12 @@ Con el servidor iniciado:
 5. Reiniciar Java: se conservan los datos.
 6. Eliminar una incidencia: desaparece y no vuelve tras reiniciar.
 7. Abrir /api/tickets en el navegador: se obtiene JSON.
+
+# Validación visual de ML1
+
+Con la aplicación abierta en el navegador:
+
+1. Comprobar que la cabecera y el título se distinguen claramente del contenido.
+2. Revisar que las estadísticas y los paneles tienen un espaciado uniforme.
+3. Confirmar que las prioridades y los estados se identifican visualmente y conservan sus nombres.
+4. Usar el teclado para comprobar que los controles muestran un indicador de foco visible
