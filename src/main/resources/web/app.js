@@ -2,6 +2,7 @@ const form = document.querySelector('#ticket-form');
 const list = document.querySelector('#tickets');
 const search = document.querySelector('#search');
 const filter = document.querySelector('#filter');
+const clearFilters = document.querySelector('#clear-filters');
 const message = document.querySelector('#message');
 let tickets = [];
 async function request(path = '', method = 'GET', data) {
@@ -18,6 +19,9 @@ function element(tag, text, className) {
     if (className) node.className = className;
     return node;
 }
+function normalizeText(value) {
+    return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+}
 function render() {
     const stats = document.querySelector('#stats');
     stats.replaceChildren();
@@ -28,8 +32,8 @@ function render() {
     }
     list.replaceChildren();
     const query = search.value.toLowerCase();
-    const visible = tickets.filter(t => (!filter.value || t.status === filter.value) && (t.title + ' ' + t.description).toLowerCase().includes(query));
-    if (!visible.length) list.append(element('p', 'No hay incidencias que mostrar.'));
+    const visible = tickets.filter(t => (!filter.value || t.status === filter.value) && normalizeText(t.title + ' ' + t.description).includes(query));
+    if (!visible.length) list.append(element('p', 'No se encontraron incidencias con los criterios seleccionados.'));
     for (const t of visible) {
         const card = element('article', '', 'ticket');
         const priority = element('span', 'Prioridad: ' + t.priority, 'priority');
@@ -63,5 +67,10 @@ form.addEventListener('submit', async event => {
     button.disabled = false;
 });
 search.addEventListener('input', render); filter.addEventListener('change', render);
+clearFilters.addEventListener('click', () => {
+    search.value = '';
+    filter.value = '';
+    render();
+});
 refresh().catch(error => { message.textContent = error.message; });
 
