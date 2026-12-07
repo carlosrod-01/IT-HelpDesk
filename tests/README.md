@@ -23,3 +23,10 @@ Con la aplicación abierta en el navegador:
 2. Comprobar que el formulario y el listado aparecen en una sola columna.
 3. Confirmar que no aparece desplazamiento horizontal y que los controles siguen siendo utilizables.
 4. Ampliar de nuevo la ventana y comprobar que el diseño vuelve a su distribución normal.
+
+### Regresión visual y de interacción
+
+1. Recorrer los controles con la tecla Tab y comprobar que el foco se ve claramente.
+2. Confirmar que las etiquetas de prioridad y los estados siguen siendo legibles.
+3. Cambiar el estado de una incidencia y comprobar que la selección se actualiza.
+4. Verificar que buscar, filtrar y eliminar incidencias siguen disponibles.
