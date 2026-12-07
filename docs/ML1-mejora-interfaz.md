@@ -26,3 +26,11 @@ La estructura y los estilos actuales están descritos en:
 - Registrar incidencias.
 - Buscar por texto y filtrar por estado.
 - Cambiar el estado y eliminar incidencias.
+
+## Criterios de aceptación de ML1
+- La jerarquía entre la cabecera, los títulos, las estadísticas y los paneles es clara.
+- En pantallas estrechas, el formulario y el listado aparecen en una columna y no generan desplazamiento horizontal.
+- Los estados y las prioridades se entienden por sus etiquetas de texto, además de su presentación visual.
+- Los elementos interactivos tienen un indicador de foco visible.
+- Siguen funcionando el registro, la búsqueda, el filtro por estado, el cambio de estado y la eliminación de incidencias.
+- El equipo revisa y aprueba la documentación antes de comenzar el desarrollo.
