@@ -14,3 +14,15 @@ La estructura y los estilos actuales están descritos en:
 - `docs/03_diseno_html.md`
 - `docs/04_diseno_css.md`
 - `docs/05_diseno_javascript.md`
+
+## Propuesta de mejora visual
+- Dar más claridad a la jerarquía entre la cabecera, el título, las estadísticas y los paneles.
+- Mantener un espaciado y estilo coherentes entre el formulario y las tarjetas de incidencias.
+- Diferenciar visualmente los estados y las prioridades, manteniendo sus nombres visibles.
+- Hacer más visibles los estados de foco y selección al usar los controles.
+- Revisar la distribución en pantallas estrechas para que los elementos sigan siendo cómodos de usar.
+
+## Funciones que se conservarán
+- Registrar incidencias.
+- Buscar por texto y filtrar por estado.
+- Cambiar el estado y eliminar incidencias.
