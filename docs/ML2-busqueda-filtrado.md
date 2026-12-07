@@ -12,3 +12,10 @@ La aplicación permite buscar incidencias por texto y filtrar el listado por est
 
 ## Alcance
 Documentar el comportamiento actual, proponer mejoras para la búsqueda y el filtrado, y establecer cómo comprobaremos que funcionan.
+
+## Propuesta de mejora
+
+- Buscar coincidencias parciales en el título, sin distinguir entre mayúsculas y minúsculas.
+- Permitir combinar la búsqueda por texto con el filtro por estado.
+- Mostrar un mensaje claro cuando no haya incidencias que coincidan.
+- Facilitar volver a ver todas las incidencias al borrar el texto de búsqueda y seleccionar todos los estados.
