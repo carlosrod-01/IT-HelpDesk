@@ -64,3 +64,8 @@ Con la aplicación abierta en el navegador:
 2. Elegir una categoría en el filtro y comprobar que solo aparecen las incidencias de esa categoría.
 3. Elegir **Todas las categorías** y comprobar que vuelve a mostrarse el listado completo.
 
+### Compatibilidad con incidencias anteriores
+
+1. Usar datos de incidencias guardados antes de añadir las categorías.
+2. Iniciar la aplicación y comprobar que esas incidencias aparecen con la categoría **Otros**.
+3. Cambiar el estado de una incidencia antigua y comprobar que sigue apareciendo con esa categoría.
