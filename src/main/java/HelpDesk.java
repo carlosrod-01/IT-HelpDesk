@@ -87,7 +87,7 @@ public class HelpDesk {
             if(method.equals("PATCH")) {
                 String status=form(x).getOrDefault("status","");
                 if(!statuses.contains(status)) throw new IllegalArgumentException("Estado no válido");
-                Ticket updated=new Ticket(id,t.title(),t.description(),t.priority(),status); next.put(id,updated); save(next); reply(x,200,json(updated));
+                Ticket updated=new Ticket(id,t.title(),t.description(),t.priority(),status,t.category()); next.put(id,updated); save(next); reply(x,200,json(updated));
             } else if(method.equals("DELETE")) { next.remove(id); save(next); reply(x,200,"{\"ok\":true}"); }
             else error(x,405,"Método no permitido");
         } catch(IllegalArgumentException e) { error(x,400,e.getMessage()); }
