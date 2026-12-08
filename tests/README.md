@@ -58,3 +58,9 @@ Con la aplicación abierta en el navegador:
 3. Recargar la página y comprobar que la categoría se conserva.
 4. Cambiar el estado de la incidencia y comprobar que la categoría sigue apareciendo.
 
+### Filtro por categoría
+
+1. Registrar dos incidencias con categorías distintas.
+2. Elegir una categoría en el filtro y comprobar que solo aparecen las incidencias de esa categoría.
+3. Elegir **Todas las categorías** y comprobar que vuelve a mostrarse el listado completo.
+
