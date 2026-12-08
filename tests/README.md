@@ -48,3 +48,13 @@ Con la aplicación abierta en el navegador:
 1. Escribir un término de búsqueda y seleccionar un estado.
 2. Pulsar **Limpiar filtros**.
 3. Comprobar que el campo queda vacío, el selector vuelve a **Todos los estados** y se muestra el listado completo.
+
+## Pruebas de categorías de ML3
+
+### Registro y persistencia
+
+1. Registrar una incidencia y elegir una categoría, por ejemplo, Hardware.
+2. Comprobar que la categoría aparece en la incidencia.
+3. Recargar la página y comprobar que la categoría se conserva.
+4. Cambiar el estado de la incidencia y comprobar que la categoría sigue apareciendo.
+
