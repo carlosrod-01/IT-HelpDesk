@@ -20,3 +20,9 @@ Añadir una categoría a cada incidencia para facilitar su organización y consu
 - Al registrar una incidencia, se debe poder elegir una de las categorías propuestas.
 - La categoría seleccionada debe mostrarse en la incidencia registrada.
 - Debe ser posible filtrar las incidencias por categoría.
+
+## Alcance de la implementación
+
+La primera versión permitirá asignar una categoría al crear una incidencia y mostrarla en el listado. El filtro por categoría se incorporará en la vista de incidencias.
+
+La aplicación conservará las categorías definidas en esta documentación: Hardware, Software, Red, Accesos y Otros.
