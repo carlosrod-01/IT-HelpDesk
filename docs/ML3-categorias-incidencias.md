@@ -13,3 +13,10 @@ Añadir una categoría a cada incidencia para facilitar su organización y consu
 - Red
 - Accesos
 - Otros
+
+## Criterios de aceptación
+
+- Cada incidencia debe tener una categoría.
+- Al registrar una incidencia, se debe poder elegir una de las categorías propuestas.
+- La categoría seleccionada debe mostrarse en la incidencia registrada.
+- Debe ser posible filtrar las incidencias por categoría.
