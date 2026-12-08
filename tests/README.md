@@ -30,3 +30,21 @@ Con la aplicación abierta en el navegador:
 2. Confirmar que las etiquetas de prioridad y los estados siguen siendo legibles.
 3. Cambiar el estado de una incidencia y comprobar que la selección se actualiza.
 4. Verificar que buscar, filtrar y eliminar incidencias siguen disponibles.
+
+## Pruebas de búsqueda y filtrado de ML2
+
+1. Crear una incidencia cuyo título contenga una tilde, por ejemplo, “Revisión rápida”.
+2. Buscar `revision` sin tilde y con espacios antes o después; debe aparecer la incidencia.
+3. Buscar una parte del título usando mayúsculas y minúsculas; debe aparecer la misma coincidencia.
+
+### Búsqueda combinada con filtro
+
+1. Crear dos incidencias con títulos distintos y estados diferentes.
+2. Buscar una palabra que coincida con una sola incidencia y seleccionar su estado; debe mostrarse esa incidencia.
+3. Mantener la búsqueda y seleccionar otro estado; debe aparecer el mensaje de que no hay coincidencias.
+
+### Restablecer búsqueda y filtro
+
+1. Escribir un término de búsqueda y seleccionar un estado.
+2. Pulsar **Limpiar filtros**.
+3. Comprobar que el campo queda vacío, el selector vuelve a **Todos los estados** y se muestra el listado completo.
