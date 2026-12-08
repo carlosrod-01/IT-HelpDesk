@@ -2,6 +2,7 @@ const form = document.querySelector('#ticket-form');
 const list = document.querySelector('#tickets');
 const search = document.querySelector('#search');
 const filter = document.querySelector('#filter');
+const categoryFilter = document.querySelector('#category-filter');
 const clearFilters = document.querySelector('#clear-filters');
 const message = document.querySelector('#message');
 let tickets = [];
@@ -32,7 +33,7 @@ function render() {
     }
     list.replaceChildren();
     const query = search.value.toLowerCase();
-    const visible = tickets.filter(t => (!filter.value || t.status === filter.value) && normalizeText(t.title + ' ' + t.description).includes(query));
+    const visible = tickets.filter(t => (!filter.value || t.status === filter.value) && (!categoryFilter.value || t.category === categoryFilter.value) && normalizeText(t.title + ' ' + t.description).includes(query));
     if (!visible.length) list.append(element('p', 'No se encontraron incidencias con los criterios seleccionados.'));
     for (const t of visible) {
         const card = element('article', '', 'ticket');
@@ -66,10 +67,10 @@ form.addEventListener('submit', async event => {
     await perform(async () => { await request('', 'POST', new FormData(form)); form.reset(); });
     button.disabled = false;
 });
-search.addEventListener('input', render); filter.addEventListener('change', render);
+search.addEventListener('input', render); categoryfilter.addEventListener('change', render);
 clearFilters.addEventListener('click', () => {
     search.value = '';
-    filter.value = '';
+    categoryfilter.value = '';
     render();
 });
 refresh().catch(error => { message.textContent = error.message; });
