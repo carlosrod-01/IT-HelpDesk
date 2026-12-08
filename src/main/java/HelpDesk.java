@@ -78,7 +78,7 @@ public class HelpDesk {
                 if (method.equals("GET")) { reply(x,200,"["+String.join(",",tickets.values().stream().map(HelpDesk::json).toList())+"]"); return; }
                 if (!method.equals("POST")) { error(x,405,"Método no permitido"); return; }
                 var m=form(x);String title=m.getOrDefault("title","").strip(), desc=m.getOrDefault("description","").strip(), priority=m.getOrDefault("priority",""), category=m.getOrDefault("category","");
-                if(title.isEmpty() || title.length()>100 || desc.isEmpty() || desc.length()>1000 || !priorities.contains(category)) throw new IllegalArgumentException("Datos de incidencia no válidos");
+                if(title.isEmpty() || title.length()>100 || desc.isEmpty() || desc.length()>1000 || !categories.contains(category)) throw new IllegalArgumentException("Datos de incidencia no válidos");
                 Ticket t=new Ticket(UUID.randomUUID().toString(),title,desc,priority,"Abierta",category); next.put(t.id(),t); save(next); reply(x,201,json(t)); return;
             }
             if (!path.startsWith(base+"/")) { error(x,404,"Ruta no encontrada"); return; }
