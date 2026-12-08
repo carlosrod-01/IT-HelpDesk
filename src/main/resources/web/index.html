@@ -32,6 +32,16 @@
                                 <option>Alta</option>
                             </select>
                         </label>
+                        <label>Categoría
+                             <select name="category" required>
+                               <option value="" selected disabled>Selecciona una categoría</option>
+                               <option>Hardware</option>
+                               <option>Software</option>
+                               <option>Red</option>
+                               <option>Accesos</option>
+                               <option>Otros</option>
+                             </select>
+                        </label>
                         <button>Registrar incidencia</button>
                     </form>
                 </section>
@@ -44,6 +54,14 @@
                             <option>Abierta</option>
                             <option>En curso</option>
                             <option>Resuelta</option>
+                        </select>
+                        <select id="category-filter" aria-label="Filtrar por categoría">
+                            <option value="">Todas las categorías</option>
+                            <option>Hardware</option>
+                            <option>Software</option>
+                            <option>Red</option>
+                            <option>Accesos</option>
+                            <option>Otros</option>
                         </select>
                         <button type="button" id="clear-filters">Limpiar filtros</button>  
                     </div>

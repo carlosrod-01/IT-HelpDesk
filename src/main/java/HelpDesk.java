@@ -6,11 +6,11 @@ import java.io.*;
 import java.util.*;
 
 public class HelpDesk {
-    record Ticket(String id, String title, String description, String priority, String status) {}
+    record Ticket(String id, String title, String description, String priority, String status, String category) {}
     static final Path DATA = Path.of("data", "tickets.tsv");
     static final Path WEB = Path.of("src/main/resources/web");
     static final Map<String, Ticket> tickets = new LinkedHashMap<>();
-    static final Set<String> priorities = Set.of("Baja", "Media", "Alta");
+    static final Set<String> categories = Set.of("Hardware", "Software", "Red", "Accesos", "Otros");
     static final Set<String> statuses = Set.of("Abierta", "En curso", "Resuelta");
     public static void main(String[] args) throws IOException {
         load();
@@ -26,13 +26,14 @@ public class HelpDesk {
         if (!Files.exists(DATA)) return;
         for (String line : Files.readAllLines(DATA)) {
             String[] a = line.split("\t", -1);
-            if (a.length == 5) tickets.put(a[0], new Ticket(a[0], decode(a[1]), decode(a[2]), a[3], a[4]));
+            if (a.length == 5) tickets.put(a[0], new Ticket(a[0], decode(a[1]), decode(a[2]), a[3], a[4], "Otros"));
+            else if (a.length == 6) tickets.put(a[0], new Ticket(a[0], decode(a[1]), decode(a[2]), a[3], a[4], decode(a[5])));
         }
     }
     static void save(Map<String, Ticket> next) throws IOException {
         Files.createDirectories(DATA.getParent());
         List<String> lines = new ArrayList<>();
-        for (Ticket t : next.values()) lines.add(String.join("\t", t.id(), encode(t.title()), encode(t.description()), t.priority(), t.status()));
+        for (Ticket t : next.values()) lines.add(String.join("\t", t.id(), encode(t.title()), encode(t.description()), t.priority(), t.status(), encode(t.category())));
         Path temp = DATA.resolveSibling("tickets.tmp");
         Files.write(temp, lines);
         Files.move(temp, DATA, StandardCopyOption.REPLACE_EXISTING);
@@ -76,9 +77,9 @@ public class HelpDesk {
             if (path.equals(base)) {
                 if (method.equals("GET")) { reply(x,200,"["+String.join(",",tickets.values().stream().map(HelpDesk::json).toList())+"]"); return; }
                 if (!method.equals("POST")) { error(x,405,"Método no permitido"); return; }
-                var m=form(x); String title=m.getOrDefault("title","").strip(), desc=m.getOrDefault("description","").strip(), priority=m.getOrDefault("priority","");
-                if(title.isEmpty() || title.length()>100 || desc.isEmpty() || desc.length()>1000 || !priorities.contains(priority)) throw new IllegalArgumentException("Datos de incidencia no válidos");
-                Ticket t=new Ticket(UUID.randomUUID().toString(),title,desc,priority,"Abierta"); next.put(t.id(),t); save(next); reply(x,201,json(t)); return;
+                var m=form(x);String title=m.getOrDefault("title","").strip(), desc=m.getOrDefault("description","").strip(), priority=m.getOrDefault("priority",""), category=m.getOrDefault("category","");
+                if(title.isEmpty() || title.length()>100 || desc.isEmpty() || desc.length()>1000 || !categories.contains(category)) throw new IllegalArgumentException("Datos de incidencia no válidos");
+                Ticket t=new Ticket(UUID.randomUUID().toString(),title,desc,priority,"Abierta",category); next.put(t.id(),t); save(next); reply(x,201,json(t)); return;
             }
             if (!path.startsWith(base+"/")) { error(x,404,"Ruta no encontrada"); return; }
             String id=path.substring(base.length()+1); Ticket t=tickets.get(id);
@@ -86,7 +87,7 @@ public class HelpDesk {
             if(method.equals("PATCH")) {
                 String status=form(x).getOrDefault("status","");
                 if(!statuses.contains(status)) throw new IllegalArgumentException("Estado no válido");
-                Ticket updated=new Ticket(id,t.title(),t.description(),t.priority(),status); next.put(id,updated); save(next); reply(x,200,json(updated));
+                Ticket updated=new Ticket(id,t.title(),t.description(),t.priority(),status,t.category()); next.put(id,updated); save(next); reply(x,200,json(updated));
             } else if(method.equals("DELETE")) { next.remove(id); save(next); reply(x,200,"{\"ok\":true}"); }
             else error(x,405,"Método no permitido");
         } catch(IllegalArgumentException e) { error(x,400,e.getMessage()); }
