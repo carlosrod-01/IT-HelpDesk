@@ -38,7 +38,7 @@ function render() {
         const card = element('article', '', 'ticket');
         const priority = element('span', 'Prioridad: ' + t.priority, 'priority');
         priority.dataset.priority = t.priority.toLowerCase();
-        card.append(element('h3', t.title), priority, element('p', t.description));
+        card.append(element('h3', t.title), priority, element('span', 'Categoría: ' + t.category), element('p', t.description));
         const actions = element('div', '', 'actions');
         const select = document.createElement('select');
         select.className = 'status-select';
